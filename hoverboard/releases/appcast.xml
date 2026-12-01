@@ -3,13 +3,13 @@
     <channel>
         <title>HoverBoard</title>
         <item>
-            <title>1.4.1</title>
-            <pubDate>Tue, 08 Sep 2026 21:08:43 +0700</pubDate>
-            <sparkle:version>202609082101</sparkle:version>
-            <sparkle:shortVersionString>1.4.1</sparkle:shortVersionString>
+            <title>1.4.2</title>
+            <pubDate>Tue, 01 Dec 2026 09:14:25 +0700</pubDate>
+            <sparkle:version>202612010908</sparkle:version>
+            <sparkle:shortVersionString>1.4.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink>https://codeonholiday.com/hoverboard/releases/hoverboard-1.4.1-202609082101.md</sparkle:releaseNotesLink>
-            <enclosure url="https://codeonholiday.com/hoverboard/releases/hoverboard-1.4.1-202609082101.zip" length="9863533" type="application/octet-stream" sparkle:edSignature="6+SZeeR455eZr2NiZxCAC0uYL5dBr04UeXVVWb2vfyGkWY5JfSxk0bG89+0Ml60xjEwq8+CRG4I+gZt6FeY+Bg=="/>
+            <sparkle:releaseNotesLink>https://codeonholiday.com/hoverboard/releases/hoverboard-1.4.2-202612010908.md</sparkle:releaseNotesLink>
+            <enclosure url="https://codeonholiday.com/hoverboard/releases/hoverboard-1.4.2-202612010908.zip" length="9880510" type="application/octet-stream" sparkle:edSignature="2vctGcRk1lll7GaGCgr6uV/baHBeaFYvl1+Ha++LmaTf7y0WbDN03MrIiiOQ3swDfWGY5jTqS/pUsjjnJApoBg=="/>
         </item>
     </channel>
 </rss>
