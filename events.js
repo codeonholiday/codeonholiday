@@ -17,6 +17,13 @@
         '665ba1ad-0aa2-4f0b-a297-b6e9294f12bc': 'localmelody'
     };
 
+    // Creem payment links (Lemon Squeezy is being retired; LocalMelody is still on it).
+    // Keys are lowercase because appFromHref() lowercases the href first.
+    var CREEM_APP = {
+        'prod_7skntm2fn5qohppluineoh': 'meetly',
+        'prod_7bxe572iuerqevcncqx0ri': 'hoverboard'
+    };
+
     var PAGE_TYPE = (function () {
         var p = location.pathname;
         if (p.indexOf('/request-feature') === 0) return 'request_feature';
@@ -75,6 +82,10 @@
         var m = h.match(/checkout\/buy\/([0-9a-f-]{36})/);
         if (m && CHECKOUT_APP[m[1]]) return CHECKOUT_APP[m[1]];
 
+        // Creem payment link
+        var c = h.match(/creem\.io\/payment\/(prod_[a-z0-9]+)/);
+        if (c && CREEM_APP[c[1]]) return CREEM_APP[c[1]];
+
         // Internal product page paths
         if (/(^|\/)meetly(\/|$|\?|#)/.test(h)) return 'meetly';
         if (/(^|\/)hoverboard(\/|$|\?|#)/.test(h)) return 'hoverboard';
@@ -119,7 +130,7 @@
                 app: appFromHref(hrefLower)
             };
         }
-        if (hrefLower.indexOf('lemonsqueezy.com/checkout') !== -1) {
+        if (hrefLower.indexOf('lemonsqueezy.com/checkout') !== -1 || hrefLower.indexOf('creem.io/payment/') !== -1) {
             return {
                 name: 'purchase_click',
                 label: 'pro_checkout',
