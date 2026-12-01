@@ -4,16 +4,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>LocalMelody</title>
         <item>
-            <title>1.0.9</title>
-            <pubDate>Tue, 01 Dec 2026 10:48:34 +0700</pubDate>
-            <sparkle:version>202612011046</sparkle:version>
-            <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
+            <title>1.0.10</title>
+            <pubDate>Tue, 01 Dec 2026 11:18:54 +0700</pubDate>
+            <sparkle:version>202612011116</sparkle:version>
+            <sparkle:shortVersionString>1.0.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:releaseNotesLink sparkle:edSignature="m5SJZGuM6Sq7Tz5IcCug4sXCYocIeHBNIfU5X72OOw9AFB6JIEC1INbvtpu25ph486LZXbkC/JGJUrYWYp3KCg==" sparkle:length="444">https://codeonholiday.com/localmelody/releases/localmelody-1.0.9-202612011046.md</sparkle:releaseNotesLink>
-            <enclosure url="https://github.com/codeonholiday/codeonholiday/releases/download/localmelody-v1.0.9/localmelody-1.0.9-202612011046.dmg" length="12576225" type="application/octet-stream" sparkle:edSignature="G0PvWvD4xmKKy9LqV2gVJB87JntXDhOWmW+9CJrt29qR4rLwGQpoAeDdcSTL5PIpLsAqN5BMCI30VG1F52+cBA=="></enclosure>
+            <sparkle:releaseNotesLink sparkle:edSignature="5MWBFiJk1MAi1iOKna55nGAEPm+eEHO/0RuhouAaNU/e7TYm0oje+u/+HfuCUCxjrS0Q2joV5wGhEprBDhVaBA==" sparkle:length="387">https://codeonholiday.com/localmelody/releases/localmelody-1.0.10-202612011116.md</sparkle:releaseNotesLink>
+            <enclosure url="https://github.com/codeonholiday/codeonholiday/releases/download/localmelody-v1.0.10/localmelody-1.0.10-202612011116.dmg" length="12577230" type="application/octet-stream" sparkle:edSignature="9Glbl3qxPUUOxZIuQGS9G1+vSeyaF7HiJbQIr/e8X4g5IzLpp9+ogG+wt+srkMZwO6WG9G+boH4ALrSFM3NXCw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: i2LYEaph2hsHybciAxafhITFVTYWX+5lExbibtawWf0QutaE/4RGgIm8T/MEG+1Ru4hJ5aWk9Gp1GaCutQAhCg==
-length: 1372
+edSignature: yGr3VNLwnSqmgHuH8ghQ099MDt8Jxkl2gH/R5CggnraDd4jlFoTt+nzxRWEuMrx7RZmEe/detHxksM7fMezXDQ==
+length: 1377
 -->
