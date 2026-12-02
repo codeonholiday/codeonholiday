@@ -4,7 +4,8 @@
  * - Mid-Autumn (Trung Thu) visual theme: 11 Sep 2026 – end of 25 Sep 2026
  * - Halloween visual theme: 1 Oct 2026 – end of 1 Nov 2026
  * - Black Friday: 2 Nov 2026 – end of 30 Nov 2026, 50% off with BLACKFRIDAY
- * Preview anytime: ?trungthu=1, ?halloween=1, or ?blackfriday=1
+ * - Christmas & New Year visual theme: 2 Dec 2026 – end of 3 Jan 2027
+ * Preview anytime: ?trungthu=1, ?halloween=1, ?blackfriday=1, or ?christmas=1
  */
 (function () {
   'use strict';
@@ -18,11 +19,14 @@
   var BF_START = new Date('2026-11-02T00:00:00+07:00');
   var BF_END = new Date('2026-12-01T00:00:00+07:00');
   var BF_CODE = 'BLACKFRIDAY';
+  var XM_START = new Date('2026-12-02T00:00:00+07:00');
+  var XM_END = new Date('2027-01-04T00:00:00+07:00');
 
   var params = new URLSearchParams(location.search || '');
   var previewTheme = params.get('trungthu') === '1' || params.get('trungthu') === 'true';
   var previewHalloween = params.get('halloween') === '1' || params.get('halloween') === 'true';
   var previewBlackFriday = params.get('blackfriday') === '1' || params.get('blackfriday') === 'true';
+  var previewChristmas = params.get('christmas') === '1' || params.get('christmas') === 'true';
   var schoolActive = now <= SCHOOL_END.getTime();
   var themeActive =
     previewTheme || (now >= TT_START.getTime() && now < TT_END.getTime());
@@ -30,13 +34,19 @@
     previewHalloween || (now >= HW_START.getTime() && now < HW_END.getTime());
   var blackFridayActive =
     previewBlackFriday || (now >= BF_START.getTime() && now < BF_END.getTime());
+  var christmasActive =
+    previewChristmas || (now >= XM_START.getTime() && now < XM_END.getTime());
 
-  if (previewBlackFriday) {
-    themeActive = halloweenActive = false;
+  if (previewChristmas) {
+    themeActive = halloweenActive = blackFridayActive = false;
+  } else if (previewBlackFriday) {
+    themeActive = halloweenActive = christmasActive = false;
   } else if (previewHalloween) {
-    themeActive = blackFridayActive = false;
+    themeActive = blackFridayActive = christmasActive = false;
   } else if (previewTheme) {
-    halloweenActive = blackFridayActive = false;
+    halloweenActive = blackFridayActive = christmasActive = false;
+  } else if (christmasActive) {
+    themeActive = halloweenActive = blackFridayActive = false;
   } else if (blackFridayActive) {
     themeActive = halloweenActive = false;
   } else if (halloweenActive) themeActive = false;
@@ -327,6 +337,187 @@
   requestAnimationFrame(function () {
     document.body.classList.add('coh-trungthu-ready');
   });
+  }
+
+  /* ---------- Christmas & New Year visual theme (does not touch promo bar) ---------- */
+  if (christmasActive) {
+    document.documentElement.classList.add('coh-christmas');
+    document.body.classList.add('coh-christmas-on');
+
+    var xmNs = 'http://www.w3.org/2000/svg';
+    var xmColors = ['#FFD166', '#FFFFFF', '#2FBF78', '#8FD3FF'];
+    var xmSeed = 7;
+    var xmK;
+
+    // Deterministic pseudo-random so the layout is stable across reloads.
+    function xmRand() {
+      xmSeed = (xmSeed * 9301 + 49297) % 233280;
+      return xmSeed / 233280;
+    }
+
+    // Garland sags between nails: y in px within a 48px strip.
+    function garlandY(t) {
+      return 6 + 14 * Math.abs(Math.sin(t * Math.PI * 2.5));
+    }
+
+    var wire = '';
+    for (xmK = 0; xmK <= 200; xmK++) {
+      var wt = xmK / 200;
+      wire += (xmK === 0 ? 'M' : 'L') + (wt * 100).toFixed(2) + ' ' + garlandY(wt).toFixed(2) + ' ';
+    }
+
+    var bulbs = '';
+    for (xmK = 0; xmK < 30; xmK++) {
+      var bt = (xmK + 0.5) / 30;
+      bulbs +=
+        '<span class="coh-xm-bulb" style="left:' + (bt * 100).toFixed(2) + '%;top:' +
+        (garlandY(bt) + 3).toFixed(2) + 'px;--c:' + xmColors[xmK % 4] +
+        ';animation-delay:-' + ((xmK * 0.37) % 2.4).toFixed(2) + 's"></span>';
+    }
+
+    var snow = '';
+    for (xmK = 0; xmK < 44; xmK++) {
+      var size = (2 + xmRand() * 4).toFixed(1);
+      snow +=
+        '<span class="coh-xm-snow" style="left:' + (xmRand() * 100).toFixed(1) + '%;width:' + size +
+        'px;height:' + size + 'px;opacity:' + (0.5 + xmRand() * 0.5).toFixed(2) +
+        ';animation-duration:' + (9 + xmRand() * 12).toFixed(1) + 's;animation-delay:-' +
+        (xmRand() * 18).toFixed(1) + 's"></span>';
+    }
+
+    function xmTree() {
+      return (
+        '<svg class="coh-xm-tree-svg" viewBox="0 0 160 220" xmlns="' + xmNs + '">' +
+        '<defs><linearGradient id="xm-tree-g" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0%" stop-color="#2FBF78"/><stop offset="100%" stop-color="#0E5A3A"/>' +
+        '</linearGradient></defs>' +
+        '<path d="M80 22 L120 70 H40 Z" fill="url(#xm-tree-g)"/>' +
+        '<path d="M80 46 L132 104 H28 Z" fill="url(#xm-tree-g)"/>' +
+        '<path d="M80 74 L146 140 H14 Z" fill="url(#xm-tree-g)"/>' +
+        '<rect x="70" y="140" width="20" height="34" rx="2" fill="#6B3A1E"/>' +
+        '<polygon fill="#FFD166" points="80,5 82.12,11.09 88.56,11.22 83.42,15.11 85.29,21.28 80,17.6 74.71,21.28 76.58,15.11 71.44,11.22 77.88,11.09"/>' +
+        '<g>' +
+        '<circle class="coh-xm-tree-light" cx="66" cy="58" r="3" fill="#FFD166"/>' +
+        '<circle class="coh-xm-tree-light" cx="94" cy="60" r="3" fill="#E63B2E"/>' +
+        '<circle class="coh-xm-tree-light" cx="60" cy="90" r="3" fill="#E63B2E"/>' +
+        '<circle class="coh-xm-tree-light" cx="100" cy="92" r="3" fill="#FFD166"/>' +
+        '<circle class="coh-xm-tree-light" cx="44" cy="124" r="3" fill="#E63B2E"/>' +
+        '<circle class="coh-xm-tree-light" cx="116" cy="124" r="3" fill="#FFD166"/>' +
+        '<circle class="coh-xm-tree-light" cx="80" cy="114" r="3" fill="#8FD3FF"/>' +
+        '<circle class="coh-xm-tree-light" cx="60" cy="136" r="3" fill="#FFD166"/>' +
+        '<circle class="coh-xm-tree-light" cx="100" cy="136" r="3" fill="#E63B2E"/>' +
+        '</g>' +
+        '</svg>'
+      );
+    }
+
+    function xmGift(body, lid) {
+      return (
+        '<svg class="coh-xm-gift-svg" viewBox="0 0 80 70" xmlns="' + xmNs + '">' +
+        '<rect x="6" y="28" width="68" height="40" rx="4" fill="' + body + '"/>' +
+        '<rect x="3" y="18" width="74" height="15" rx="3" fill="' + lid + '"/>' +
+        '<rect x="36" y="18" width="8" height="50" fill="#FFD166"/>' +
+        '<path d="M40 18C30 4 18 6 22 14C25 19 34 18 40 18ZM40 18C50 4 62 6 58 14C55 19 46 18 40 18Z" fill="#FFD166"/>' +
+        '</svg>'
+      );
+    }
+
+    var xmCane =
+      '<svg class="coh-xm-cane-svg" viewBox="0 0 40 120" xmlns="' + xmNs + '">' +
+      '<path d="M6 110V24A12 12 0 0 1 30 24V34" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>' +
+      '<path d="M6 110V24A12 12 0 0 1 30 24V34" fill="none" stroke="#E63B2E" stroke-width="9" stroke-dasharray="7 7"/>' +
+      '</svg>';
+
+    var bigStar =
+      '<svg class="coh-xm-star-svg" viewBox="0 0 100 100" xmlns="' + xmNs + '">' +
+      '<polygon fill="#FFE7A3" points="50,6 61.17,36.63 93.75,37.79 68.07,57.87 77.04,89.22 50,71 22.96,89.22 31.93,57.87 6.25,37.79 38.83,36.63"/>' +
+      '</svg>';
+
+    function xmFirework(offset) {
+      var lines = '';
+      for (var f = 0; f < 12; f++) {
+        var a = (f * Math.PI) / 6;
+        lines +=
+          '<line x1="0" y1="0" x2="' + (Math.cos(a) * 44).toFixed(2) + '" y2="' + (Math.sin(a) * 44).toFixed(2) +
+          '" stroke="' + xmColors[(f + offset) % 4] + '" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+      return (
+        '<svg class="coh-xm-fw-svg" viewBox="-50 -50 100 100" xmlns="' + xmNs + '">' + lines +
+        '<circle r="3" fill="#FFF3C4"/></svg>'
+      );
+    }
+
+    // Reindeer, facing right. Drawn in a 100x80 box, placed with translate + scale.
+    function xmReindeer(x, y, s) {
+      return (
+        '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+        '<g fill="none" stroke="#6b3d1c" stroke-width="4" stroke-linecap="round">' +
+        '<path d="M30 50 L27 74"/><path d="M38 52 L40 76"/><path d="M54 52 L53 76"/><path d="M62 50 L65 74"/>' +
+        '</g>' +
+        '<ellipse cx="44" cy="40" rx="24" ry="12" fill="#8B5A2B"/>' +
+        '<path d="M58 34 L66 22 L74 20 L78 26 L70 36 Z" fill="#8B5A2B"/>' +
+        '<ellipse cx="74" cy="24" rx="8" ry="6" fill="#8B5A2B"/>' +
+        '<path d="M18 36 Q12 40 15 46 Q19 42 21 40 Z" fill="#6b3d1c"/>' +
+        '<path d="M68 20 L64 8 M64 8 L58 4 M64 8 L68 2 M74 18 L80 10 M80 10 L86 6 M80 10 L82 2" fill="none" stroke="#D9B68A" stroke-width="2.2" stroke-linecap="round"/>' +
+        '<circle cx="80" cy="26" r="2.6" fill="#E63B2E"/>' +
+        '<circle cx="76" cy="22" r="1.2" fill="#1a0c06"/>' +
+        '</g>'
+      );
+    }
+
+    // Santa riding a red sleigh, drawn at horizontal offset x.
+    function xmSantaSleigh(x) {
+      return (
+        '<g transform="translate(' + x + ' 0)">' +
+        '<path d="M4 50 H100 Q106 50 102 64 Q98 76 84 76 H20 Q4 72 4 50 Z" fill="#D42424"/>' +
+        '<rect x="0" y="48" width="108" height="5" rx="2" fill="#FFFFFF"/>' +
+        '<path d="M2 84 Q52 92 106 80" fill="none" stroke="#FFD166" stroke-width="3.5" stroke-linecap="round"/>' +
+        '<ellipse cx="50" cy="40" rx="15" ry="15" fill="#D42424"/>' +
+        '<rect x="36" y="49" width="30" height="5" fill="#1a0c06"/>' +
+        '<circle cx="50" cy="20" r="9" fill="#F5C9A0"/>' +
+        '<path d="M41 18 Q44 36 50 34 Q56 36 59 18 Q50 24 41 18 Z" fill="#FFFFFF"/>' +
+        '<path d="M40 14 Q48 -6 66 4 L62 14 Z" fill="#D42424"/>' +
+        '<rect x="39" y="12" width="26" height="5" rx="2" fill="#FFFFFF"/>' +
+        '<circle cx="66" cy="4" r="3.5" fill="#FFFFFF"/>' +
+        '<circle cx="46" cy="20" r="1.2" fill="#1a0c06"/><circle cx="54" cy="20" r="1.2" fill="#1a0c06"/>' +
+        '</g>'
+      );
+    }
+
+    var xmFlyer =
+      '<svg class="coh-xm-flyer-svg" viewBox="0 0 230 100" xmlns="' + xmNs + '">' +
+      '<path d="M100 42 Q110 46 120 52" fill="none" stroke="rgba(60,30,10,.75)" stroke-width="1.6"/>' +
+      xmReindeer(0, 22, 0.7) +
+      xmReindeer(44, 28, 0.7) +
+      xmSantaSleigh(118) +
+      '</svg>';
+
+    var xmLayer = document.createElement('div');
+    xmLayer.className = 'coh-christmas-decor';
+    xmLayer.setAttribute('aria-hidden', 'true');
+    xmLayer.innerHTML =
+      '<div class="coh-xm-vignette"></div>' +
+      '<div class="coh-xm-aurora"></div>' +
+      '<div class="coh-xm-garland">' +
+      '<svg class="coh-xm-wire" viewBox="0 0 100 48" preserveAspectRatio="none" xmlns="' + xmNs + '">' +
+      '<path d="' + wire + '" vector-effect="non-scaling-stroke"/></svg>' +
+      bulbs +
+      '</div>' +
+      '<div class="coh-xm-star">' + bigStar + '</div>' +
+      '<div class="coh-xm-fw coh-xm-fw-a">' + xmFirework(0) + '</div>' +
+      '<div class="coh-xm-fw coh-xm-fw-b">' + xmFirework(2) + '</div>' +
+      '<div class="coh-xm-tree">' + xmTree() + '</div>' +
+      '<div class="coh-xm-gift coh-xm-gift-a">' + xmGift('#1F8A4C', '#FFFFFF') + '</div>' +
+      '<div class="coh-xm-gift coh-xm-gift-b">' + xmGift('#FFFFFF', '#E63B2E') + '</div>' +
+      '<div class="coh-xm-cane">' + xmCane + '</div>' +
+      '<div class="coh-xm-flyer">' + xmFlyer + '</div>' +
+      '<div class="coh-xm-snowfield">' + snow + '</div>';
+
+    document.body.appendChild(xmLayer);
+
+    requestAnimationFrame(function () {
+      document.body.classList.add('coh-christmas-ready');
+    });
   }
 
   /* ---------- Halloween visual theme (does not touch promo bar) ---------- */

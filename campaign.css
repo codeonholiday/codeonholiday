@@ -1455,6 +1455,605 @@ body.coh-halloween-on .coh-promo *::selection {
 }
 
 /* =============================================================================
+   Christmas & New Year 2026–27 — visual theme
+   Active 2 Dec 2026 – end of 3 Jan 2027 (Asia/Ho_Chi_Minh). Preview: ?christmas=1
+   Does NOT restyle .coh-promo.
+   ============================================================================= */
+
+html.coh-christmas {
+  overflow-x: hidden;
+}
+
+body.coh-christmas-on {
+  --coh-xm-night: #4a1119;
+  --coh-xm-night-2: #5e1a22;
+  --coh-xm-green: #2fbf78;
+  --coh-xm-red: #e63b2e;
+  --coh-xm-gold: #ffd166;
+  --coh-xm-border: rgba(255, 209, 102, 0.2);
+  --coh-xm-border-strong: rgba(255, 209, 102, 0.42);
+  --bg: var(--coh-xm-night) !important;
+  --bg-2: var(--coh-xm-night-2) !important;
+  --bg2: var(--coh-xm-night-2) !important;
+  --card: #5c1a22 !important;
+  --border: var(--coh-xm-border) !important;
+  --border-strong: var(--coh-xm-border-strong) !important;
+  --line: var(--coh-xm-border) !important;
+  --accent: var(--coh-xm-gold) !important;
+  --accent-2: var(--coh-xm-red) !important;
+  --a: var(--coh-xm-gold) !important;
+  --text: #f4fff8 !important;
+  --text-muted: #f3d9d4 !important;
+  --text-dim: #d9a9a6 !important;
+  --muted: #f3d9d4 !important;
+  --teal: #ffd166 !important;
+  --teal-2: #fff0c2 !important;
+  --orange: #ff7a5c !important;
+  --pink: #e63b2e !important;
+  --purple: #2fbf78 !important;
+  --cyan: #8fd3ff !important;
+  --grad: linear-gradient(135deg, #fff0c2 0%, #ffd166 40%, #ff6b5b 100%) !important;
+  --grad-teal: linear-gradient(135deg, #fff0c2 0%, #ffd166 55%, #2fbf78 100%) !important;
+  --grad-brand: linear-gradient(135deg, #e63b2e 0%, #2fbf78 100%) !important;
+  --m-grad: linear-gradient(135deg, #fff0c2 0%, #ffd166 50%, #ff6b5b 100%) !important;
+  --h-grad: linear-gradient(135deg, #ff6b5b 0%, #e63b2e 100%) !important;
+  --l-grad: linear-gradient(135deg, #8fd3ff 0%, #2fbf78 100%) !important;
+  background: var(--coh-xm-night) !important;
+  color: #f4fff8 !important;
+}
+
+body.coh-christmas-on::before {
+  content: '' !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(40% 36% at 88% 10%, rgba(255, 240, 220, 0.1) 0%, transparent 60%),
+    radial-gradient(50% 44% at 6% 22%, rgba(47, 140, 90, 0.12) 0%, transparent 62%),
+    radial-gradient(70% 50% at 50% 115%, rgba(255, 214, 110, 0.1) 0%, transparent 58%),
+    linear-gradient(180deg, #5a1319 0%, #431016 55%, #24080c 100%) !important;
+}
+
+/* ---- Decor stage ---- */
+.coh-christmas-decor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: paint;
+  clip-path: inset(0);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+body.coh-christmas-ready .coh-christmas-decor {
+  opacity: 1;
+}
+
+.coh-xm-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 46%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.coh-xm-aurora {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 200deg at 80% 10%,
+    rgba(255, 209, 102, 0.08),
+    transparent 26%,
+    rgba(47, 191, 120, 0.1),
+    transparent 58%,
+    rgba(230, 59, 46, 0.07),
+    transparent 82%
+  );
+  filter: blur(42px);
+  opacity: 0.9;
+}
+
+/* String lights along the top edge */
+.coh-xm-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 2;
+}
+
+.coh-xm-wire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.coh-xm-wire path {
+  fill: none;
+  stroke: rgba(30, 110, 60, 0.9);
+  stroke-width: 1.4px;
+}
+
+.coh-xm-bulb {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--c, #ffd166);
+  box-shadow: 0 0 8px 2px var(--c, #ffd166);
+  opacity: 0.9;
+}
+
+/* Big glowing star, top-right (Moon's slot in other themes) */
+.coh-xm-star {
+  position: absolute;
+  top: max(96px, 12vh);
+  right: max(18px, 5vw);
+  width: min(170px, 26vw);
+  z-index: 1;
+}
+
+.coh-xm-star-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 18px rgba(255, 209, 102, 0.7)) drop-shadow(0 0 48px rgba(255, 209, 102, 0.35));
+}
+
+/* New Year fireworks */
+.coh-xm-fw {
+  position: absolute;
+  width: min(190px, 26vw);
+  z-index: 1;
+  opacity: 0;
+}
+
+.coh-xm-fw-a { top: 16%; left: 3%; }
+.coh-xm-fw-b { bottom: 20%; right: 24%; width: min(140px, 20vw); }
+
+.coh-xm-fw-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Tree bottom-right */
+.coh-xm-tree {
+  position: absolute;
+  right: 2%;
+  bottom: 0;
+  width: min(170px, 24vw);
+  z-index: 1;
+  opacity: 0.92;
+}
+
+.coh-xm-tree-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgba(47, 191, 120, 0.25));
+}
+
+/* Santa's sleigh pulled by reindeer, flying across the top */
+.coh-xm-flyer {
+  position: absolute;
+  top: 16%;
+  left: 0;
+  width: min(230px, 32vw);
+  z-index: 1;
+  opacity: 0.95;
+}
+
+.coh-xm-flyer-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.3));
+}
+
+/* Gifts and candy cane */
+.coh-xm-gift {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+.coh-xm-gift-a { left: 3%; width: min(78px, 11vw); }
+.coh-xm-gift-b { left: 13%; width: min(58px, 8vw); }
+
+.coh-xm-gift-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.coh-xm-cane {
+  position: absolute;
+  left: 1.5%;
+  top: 40%;
+  width: min(34px, 5vw);
+  z-index: 1;
+  opacity: 0.85;
+  transform: rotate(-12deg);
+}
+
+.coh-xm-cane-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Snowfall */
+.coh-xm-snowfield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  contain: paint;
+}
+
+.coh-xm-snow {
+  position: absolute;
+  top: -8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 6px 1px rgba(191, 233, 255, 0.6);
+}
+
+/* ---- Motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .coh-xm-aurora { animation: coh-xm-spin 46s linear infinite; }
+  .coh-xm-snow { animation-name: coh-xm-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .coh-xm-bulb { animation: coh-xm-twinkle 2.6s ease-in-out infinite; }
+  .coh-xm-star { animation: coh-xm-float 9s ease-in-out infinite; }
+  .coh-xm-star-svg { animation: coh-xm-glow 3.4s ease-in-out infinite; }
+  .coh-xm-fw { animation: coh-xm-burst 4.2s ease-out infinite; }
+  .coh-xm-fw-b { animation-delay: -2.1s; }
+  .coh-xm-tree-light { animation: coh-xm-twinkle 1.8s ease-in-out infinite; }
+  .coh-xm-tree-light:nth-child(2n) { animation-delay: -0.9s; }
+  .coh-xm-cane { animation: coh-xm-sway 6s ease-in-out infinite; }
+  .coh-xm-flyer { animation: coh-xm-fly 30s linear infinite; }
+  .coh-xm-flyer-svg { animation: coh-xm-bob 0.9s ease-in-out infinite; }
+
+  body.coh-christmas-on h1,
+  body.coh-christmas-on .hero h1 {
+    background-image: linear-gradient(
+      110deg,
+      #fff8e6 0%,
+      #ffe3a0 30%,
+      #ffffff 52%,
+      #ffd166 74%,
+      #fff8e6 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    animation: coh-xm-shimmer 7s ease-in-out infinite;
+  }
+
+  body.coh-christmas-on h1 span,
+  body.coh-christmas-on .hero h1 span,
+  body.coh-christmas-on .grad {
+    background: linear-gradient(110deg, #ffffff, #ffe3a0 45%, #ffd166) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    animation: none;
+  }
+
+  body.coh-christmas-on .btn.primary,
+  body.coh-christmas-on .btn-primary,
+  body.coh-christmas-on .btn-download,
+  body.coh-christmas-on a.primary {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
+  }
+
+  body.coh-christmas-on .btn.primary:hover,
+  body.coh-christmas-on .btn-primary:hover,
+  body.coh-christmas-on .btn-download:hover,
+  body.coh-christmas-on a.primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    filter: brightness(1.06);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36) !important;
+  }
+}
+
+@keyframes coh-xm-spin { to { transform: rotate(360deg); } }
+
+/* Flies in from the left, exits right, then waits offscreen until the next loop */
+@keyframes coh-xm-fly {
+  0% { transform: translate3d(-100%, 0, 0); }
+  42% { transform: translate3d(100vw, 0, 0); }
+  100% { transform: translate3d(100vw, 0, 0); }
+}
+
+@keyframes coh-xm-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes coh-xm-fall {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(36px, 112vh, 0); }
+}
+
+@keyframes coh-xm-twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+@keyframes coh-xm-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes coh-xm-glow {
+  0%, 100% { filter: drop-shadow(0 0 14px rgba(255, 209, 102, 0.5)) drop-shadow(0 0 30px rgba(255, 209, 102, 0.25)); }
+  50% { filter: drop-shadow(0 0 26px rgba(255, 209, 102, 0.95)) drop-shadow(0 0 56px rgba(255, 209, 102, 0.45)); }
+}
+
+@keyframes coh-xm-burst {
+  0% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.85; }
+  55% { transform: scale(1) rotate(30deg); opacity: 0.55; }
+  100% { transform: scale(1.15) rotate(45deg); opacity: 0; }
+}
+
+@keyframes coh-xm-sway {
+  0%, 100% { transform: rotate(-12deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes coh-xm-shimmer {
+  0%, 100% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+}
+
+@media (max-width: 700px) {
+  .coh-xm-star {
+    width: min(120px, 32vw);
+    top: 64px;
+  }
+  .coh-xm-fw-a { width: 130px; top: 22%; left: -4%; }
+  .coh-xm-fw-b,
+  .coh-xm-gift-b,
+  .coh-xm-cane {
+    display: none;
+  }
+  .coh-xm-tree { width: 120px; right: -6px; }
+  .coh-xm-gift-a { width: 56px; }
+  .coh-xm-snow:nth-child(n + 30) { display: none; }
+  .coh-xm-flyer { width: min(170px, 44vw); top: 22%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coh-xm-snowfield,
+  .coh-xm-fw,
+  .coh-xm-cane,
+  .coh-xm-flyer {
+    display: none;
+  }
+  .coh-christmas-decor {
+    opacity: 1;
+    transition: none;
+  }
+}
+
+body.coh-christmas-on a {
+  color: #ffe3a0;
+}
+
+body.coh-christmas-on .brand-mark {
+  background: linear-gradient(135deg, #ffffff 0%, #ffd166 45%, #2fbf78 100%) !important;
+  box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.3), 0 0 18px rgba(255, 209, 102, 0.25);
+}
+
+body.coh-christmas-on .logo img {
+  box-shadow: 0 0 0 1px rgba(255, 209, 102, 0.22), 0 0 16px rgba(255, 209, 102, 0.16);
+}
+
+body.coh-christmas-on .site-header,
+body.coh-christmas-on header#header,
+body.coh-christmas-on header:has(.site-nav) {
+  background: rgba(60, 12, 20, 0.84) !important;
+  border-bottom-color: var(--coh-xm-border) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+body.coh-christmas-on .wrap > header {
+  background: transparent !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+body.coh-christmas-on .hero {
+  isolation: auto !important;
+  background: transparent !important;
+}
+
+body.coh-christmas-on .hero::before,
+body.coh-christmas-on .hero:before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+body.coh-christmas-on .card,
+body.coh-christmas-on .product,
+body.coh-christmas-on .feature,
+body.coh-christmas-on .plan,
+body.coh-christmas-on .box,
+body.coh-christmas-on .note,
+body.coh-christmas-on .pricing-card,
+body.coh-christmas-on .bento-card,
+body.coh-christmas-on .testimonial,
+body.coh-christmas-on .video-card,
+body.coh-christmas-on .hero-art,
+body.coh-christmas-on .coming {
+  border-color: var(--coh-xm-border) !important;
+  background: linear-gradient(165deg, rgba(92, 22, 30, 0.92), rgba(62, 14, 20, 0.9)) !important;
+  box-shadow:
+    0 22px 60px -30px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 209, 102, 0.07);
+}
+
+body.coh-christmas-on .card:hover,
+body.coh-christmas-on a.card:hover,
+body.coh-christmas-on .product:hover,
+body.coh-christmas-on a.product:hover {
+  border-color: var(--coh-xm-border-strong) !important;
+  box-shadow:
+    0 26px 64px -22px rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 209, 102, 0.1);
+}
+
+body.coh-christmas-on .btn.primary,
+body.coh-christmas-on .btn-primary,
+body.coh-christmas-on .btn-download,
+body.coh-christmas-on a.primary,
+body.coh-christmas-on .primary {
+  color: #8a1d28 !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f6efe2 55%, #e8dcc6 100%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28) !important;
+}
+
+body.coh-christmas-on .btn.ghost,
+body.coh-christmas-on .btn-secondary,
+body.coh-christmas-on .btn-ghost,
+body.coh-christmas-on a.ghost,
+body.coh-christmas-on .ghost {
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.coh-christmas-on .pill,
+body.coh-christmas-on .eyebrow,
+body.coh-christmas-on .code {
+  color: var(--coh-xm-gold) !important;
+  border-color: rgba(255, 209, 102, 0.4) !important;
+}
+
+body.coh-christmas-on .pill {
+  background: rgba(255, 209, 102, 0.1) !important;
+  box-shadow: 0 0 24px rgba(255, 209, 102, 0.14);
+}
+
+body.coh-christmas-on .plan.pro,
+body.coh-christmas-on .pricing-card.featured {
+  border-color: rgba(255, 255, 255, 0.55) !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(90, 14, 22, 0.95) 55%) !important;
+}
+
+body.coh-christmas-on .plan-tag,
+body.coh-christmas-on .plan.pro .plan-tag {
+  background: linear-gradient(135deg, #ffffff, #ffd166, #2fbf78) !important;
+  color: #1a0c06 !important;
+}
+
+body.coh-christmas-on .gradient-text,
+body.coh-christmas-on .grad {
+  background: linear-gradient(110deg, #ffffff, #ffe3a0 50%, #ffd166) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+body.coh-christmas-on footer {
+  background: rgba(48, 10, 16, 0.96) !important;
+  border-top-color: var(--coh-xm-border) !important;
+  color: #b8d6c6 !important;
+}
+
+body.coh-christmas-on *::selection {
+  background: #ffd166 !important;
+  color: #1a0c06 !important;
+}
+
+body.coh-christmas-on .toc a.active {
+  color: var(--coh-xm-gold) !important;
+  border-left-color: var(--coh-xm-gold) !important;
+}
+
+body.coh-christmas-on .tag,
+body.coh-christmas-on .tags .tag {
+  border-color: var(--coh-xm-border) !important;
+  color: #b8d6c6 !important;
+  background: rgba(255, 209, 102, 0.07) !important;
+}
+
+body.coh-christmas-on .prose a {
+  color: #ffe3a0 !important;
+}
+
+body.coh-christmas-on .nav-mobile-links {
+  background: rgba(6, 18, 14, 0.98) !important;
+  border-color: var(--coh-xm-border-strong) !important;
+}
+
+/* Content above decor; never demote fixed/sticky site navs below main */
+body.coh-christmas-on .wrap,
+body.coh-christmas-on main,
+body.coh-christmas-on .pg-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+body.coh-christmas-on main .container,
+body.coh-christmas-on .wrap .container {
+  position: relative;
+  z-index: 1;
+}
+
+body.coh-christmas-on .site-header,
+body.coh-christmas-on header#header,
+body.coh-christmas-on header:has(.site-nav) {
+  z-index: 40 !important;
+}
+
+body.coh-christmas-on .coh-promo {
+  z-index: 10000;
+  color: #081218 !important;
+  background: linear-gradient(110deg, #4EE6D5 0%, #A16DFF 48%, #FF6B35 100%) !important;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.22) !important;
+}
+
+body.coh-christmas-on .coh-promo a {
+  color: #081218 !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px !important;
+}
+
+body.coh-christmas-on .coh-promo a:hover {
+  opacity: 0.85 !important;
+}
+
+body.coh-christmas-on .coh-promo .coh-promo-badge {
+  background: rgba(8, 18, 24, 0.18) !important;
+  color: inherit !important;
+}
+
+body.coh-christmas-on .coh-promo *::selection {
+  background: rgba(8, 18, 24, 0.2) !important;
+  color: #081218 !important;
+}
+
+/* =============================================================================
    Black Friday 2026 — obsidian, champagne, and 50% off every Pro app.
    Active 2–30 Nov (Asia/Ho_Chi_Minh). Preview: ?blackfriday=1
    ============================================================================= */
